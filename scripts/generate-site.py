@@ -316,7 +316,7 @@ LEADERSHIP_LEADERS = [
     ("Anand Krishnan",     "AK", "media--neon",   "Chief Executive Officer &amp; Managing Director"),
     ("Priya Iyer",         "PI", "media--ocean",  "Chief Operating Officer"),
     ("Marcus Hale",        "MH", "media--sunset", "President, Banking &amp; Financial Services"),
-    ("Yuki Tanaka",        "YT", "media--forest", "Chief Technology Officer"),
+    ("Tanka Yokomoto",     "TY", "media--forest", "Chief Technology Officer"),
     ("Sofia Reyes",        "SR", "media--ember",  "President, Europe"),
     ("Rohan Mehta",        "RM", "media--steel",  "Chief Financial Officer"),
     ("Aisha Patel",        "AP", "media--neon",   "Chief Human Resources Officer"),
@@ -753,7 +753,7 @@ def partners_main() -> str:
           <blockquote>
             Partnerships aren't a logo wall. They're a way of jointly being accountable for an outcome - which is harder, slower, and almost always worth it.
           </blockquote>
-          <cite><strong>Yuki Tanaka</strong> - Chief Technology Officer</cite>
+          <cite><strong>Tanka Yokomoto</strong> - Chief Technology Officer</cite>
         </div>
       </div>
     </section>
