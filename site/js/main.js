@@ -522,23 +522,16 @@
   }
 
   /* ------------------------------------------------------------------
-     Newsletter form - prevent submit, brief feedback
+     Newsletter subscribe button - focusing it sends the visitor to the
+     Tata newsroom in the same browsing context (_self). The old fake
+     "Thanks - check your inbox" submit handler is gone: it implied a
+     subscription that never happened.
      ------------------------------------------------------------------ */
-  const newsletter = document.querySelector('.newsletter__form');
-  if (newsletter) {
-    newsletter.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const btn = newsletter.querySelector('button');
-      if (btn) {
-        const original = btn.textContent;
-        btn.textContent = 'Thanks - check your inbox.';
-        btn.disabled = true;
-        setTimeout(() => {
-          btn.textContent = original;
-          btn.disabled = false;
-        }, 4000);
-      }
-      newsletter.reset();
+  const NEWSROOM_URL = 'https://www.tcs.com/who-we-are/newsroom';
+  const subscribeBtn = document.querySelector('.newsletter__form button');
+  if (subscribeBtn) {
+    subscribeBtn.addEventListener('focus', () => {
+      window.open(NEWSROOM_URL, '_self');
     });
   }
 })();
