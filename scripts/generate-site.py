@@ -2430,14 +2430,14 @@ def privacy_main() -> str:
             ]),
             ("Your rights", [
                 "Depending on where you live, you may have the right to access, correct, delete, restrict, or object to the processing of personal information we hold about you, and to data portability.",
-                "To exercise any of these rights, contact our privacy team at <a href=\"mailto:tcs.cpo@tcs.com">corporate privacy</a>.",
+                "To exercise any of these rights, contact our privacy team at <a href=\"mailto:tcs.cpo@tcs.com\">corporate privacy</a>.",
                 "You may also lodge a complaint with the data protection authority in your country.",
             ]),
             ("Retention", [
                 "We retain personal information only as long as needed to fulfil the purposes for which it was collected, including legal, accounting, or reporting requirements.",
             ]),
             ("Contact", [
-                "Tata Consulting Services, PLC - Data Privacy Office. Email: <a href=\"mailto:tcs.cpo@tcs.com">corporate privacy/a>.",
+                "Tata Consulting Services, PLC - Data Privacy Office. Email: <a href=\"mailto:tcs.cpo@tcs.com\">corporate privacy/a>.",
             ]),
         ],
     )
