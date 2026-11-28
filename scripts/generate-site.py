@@ -269,10 +269,10 @@ CHROME_BOTTOM = """
       <div class="site-footer__bottom">
         <p>&copy; <span data-year>2026</span> TCS Labs, PLC. All rights reserved.</p>
         <div class="site-footer__social" aria-label="Social links">
-          <a href="https://www.linkedin.com/company/tata-consulting-services" aria-label="LinkedIn on LinkedIn" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zM8.34 18.34V9.86H5.67v8.48h2.67zM7 8.68a1.54 1.54 0 110-3.08 1.54 1.54 0 010 3.08zm11.34 9.66v-4.64c0-2.49-1.33-3.65-3.1-3.65a2.67 2.67 0 00-2.43 1.34V9.86H10.13c.04.75 0 8.48 0 8.48h2.68v-4.74c0-.24.02-.48.09-.65.19-.48.63-.98 1.36-.98.96 0 1.34.73 1.34 1.8v4.57h2.74z"/></svg></a>
-          <a href="https://x.com/tata_consulting" aria-label="Tata on X" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-          <a href="https://www.youtube.com/@tata-consulting" aria-label="Tata on YouTube" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a2.999 2.999 0 00-2.111-2.122C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.387.564A2.999 2.999 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a2.999 2.999 0 002.111 2.122C4.495 20.5 12 20.5 12 20.5s7.505 0 9.387-.564a2.999 2.999 0 002.111-2.122C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.546 15.568V8.432L15.818 12z"/></svg></a>
-          <a href="https://www.facebook.com/tataconsulting" aria-label="Tata on Facebook" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg></a>
+          <a href="https://www.linkedin.com/company/tata-consultancy-services" aria-label="LinkedIn" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zM8.34 18.34V9.86H5.67v8.48h2.67zM7 8.68a1.54 1.54 0 110-3.08 1.54 1.54 0 010 3.08zm11.34 9.66v-4.64c0-2.49-1.33-3.65-3.1-3.65a2.67 2.67 0 00-2.43 1.34V9.86H10.13c.04.75 0 8.48 0 8.48h2.68v-4.74c0-.24.02-.48.09-.65.19-.48.63-.98 1.36-.98.96 0 1.34.73 1.34 1.8v4.57h2.74z"/></svg></a>
+          <a href="https://x.com/TCS" aria-label="Tata on X" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="https://www.youtube.com/user/TCSGlobal" aria-label="Tata on YouTube" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a2.999 2.999 0 00-2.111-2.122C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.387.564A2.999 2.999 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a2.999 2.999 0 002.111 2.122C4.495 20.5 12 20.5 12 20.5s7.505 0 9.387-.564a2.999 2.999 0 002.111-2.122C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.546 15.568V8.432L15.818 12z"/></svg></a>
+          <a href="https://www.facebook.com/TataConsultancyServices/g" aria-label="Tata on Facebook" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0022 12z"/></svg></a>
         </div>
       </div>
     </div>
@@ -529,7 +529,7 @@ def investors_main() -> str:
             <span class="eyebrow" style="color: var(--brand-accent); display:block; margin-bottom: var(--s-3);">Talk to IR</span>
             <h2 style="margin-bottom: var(--s-6);">Direct line to the team.</h2>
             <p style="color: var(--text-on-dark-muted); font-size: 1.0625rem; line-height: 1.6; margin-bottom: var(--s-8);">For analyst inquiries, shareholder questions, or scheduled briefings, reach our investor relations team directly.</p>
-            <a class="arrow-link arrow-link--light" href="mailto:ir@tata-consulting.co.uk">ir@tata-consulting.co.uk
+            <a class="arrow-link arrow-link--light" href="mailto:ir@tcs.com">ir
               {ARROW}
             </a>
           </div>
@@ -601,7 +601,7 @@ def newsroom_main() -> str:
             <span class="eyebrow" style="display:block; margin-bottom: var(--s-3);">Media inquiries</span>
             <h2 style="margin-bottom: var(--s-6);">Working on a story?</h2>
             <p class="muted" style="font-size: 1.0625rem; line-height: 1.6; margin-bottom: var(--s-8);">For journalist or analyst inquiries, briefings, or interview requests, our global communications team responds within one business day.</p>
-            <a class="arrow-link" href="mailto:press@tata-consulting.co.uk">press@tata-consulting.co.uk
+            <a class="arrow-link" href="mailto:press@tcs.com">press
               {ARROW}
             </a>
           </div>
@@ -899,7 +899,7 @@ def vendors_main() -> str:
             <span class="eyebrow" style="color: var(--brand-accent); display:block; margin-bottom: var(--s-3);">Procurement team</span>
             <h2 style="margin-bottom: var(--s-6);">Talk to a buyer.</h2>
             <p style="color: var(--text-on-dark-muted); font-size: 1.0625rem; line-height: 1.6; margin-bottom: var(--s-8);">For questions on category strategy, RFP timing, payment terms, or onboarding status, reach the regional procurement team.</p>
-            <a class="arrow-link arrow-link--light" href="mailto:procurement@tata-consulting.co.uk">procurement@tata-consulting.co.uk
+            <a class="arrow-link arrow-link--light" href="mailto:corporate.office@tcs.com">procurement
               {ARROW}
             </a>
           </div>
@@ -2430,14 +2430,14 @@ def privacy_main() -> str:
             ]),
             ("Your rights", [
                 "Depending on where you live, you may have the right to access, correct, delete, restrict, or object to the processing of personal information we hold about you, and to data portability.",
-                "To exercise any of these rights, contact our privacy team at <a href=\"mailto:privacy@tata-consulting.co.uk\">privacy@tata-consulting.co.uk</a>.",
+                "To exercise any of these rights, contact our privacy team at <a href=\"mailto:tcs.cpo@tcs.com">corporate privacy</a>.",
                 "You may also lodge a complaint with the data protection authority in your country.",
             ]),
             ("Retention", [
                 "We retain personal information only as long as needed to fulfil the purposes for which it was collected, including legal, accounting, or reporting requirements.",
             ]),
             ("Contact", [
-                "Tata Consulting Services, PLC - Data Privacy Office. Email: <a href=\"mailto:privacy@tata-consulting.co.uk\">privacy@tata-consulting.co.uk</a>.",
+                "Tata Consulting Services, PLC - Data Privacy Office. Email: <a href=\"mailto:tcs.cpo@tcs.com">corporate privacy/a>.",
             ]),
         ],
     )
@@ -2463,7 +2463,7 @@ def cookies_main() -> str:
                 "You can update your preferences at any time via the cookie banner.",
             ]),
             ("Contact", [
-                "Questions about cookies? Email <a href=\"mailto:privacy@tata-consulting.co.uk\">privacy@tata-consulting.co.uk</a>.",
+                "Questions about cookies? Email <a href=\"mailto:tcs.cpo@tcs.com\">corporate privacy</a>.",
             ]),
         ],
     )
@@ -2491,7 +2491,7 @@ def terms_main() -> str:
                 "These terms are governed by the laws of England and Wales, without regard to conflict-of-laws principles. Any dispute will be brought in the courts of London, England.",
             ]),
             ("Contact", [
-                "Questions about these terms? Email <a href=\"mailto:legal@tata-consulting.co.uk\">legal@tata-consulting.co.uk</a>.",
+                "Questions about these terms? Email <a href=\"mailto:legal@tcs.com\">legal/a>.",
             ]),
         ],
     )
@@ -2514,7 +2514,7 @@ def accessibility_main() -> str:
                 "We test against current versions of NVDA, JAWS, VoiceOver (macOS, iOS), and TalkBack with the latest stable versions of Chrome, Edge, Firefox, and Safari.",
             ]),
             ("Feedback", [
-                "If you encounter an accessibility barrier on this site, please contact <a href=\"mailto:accessibility@tata-consulting.co.uk\">accessibility@tata-consulting.co.uk</a>. We aim to respond within five working days.",
+                "If you encounter an accessibility barrier on this site, please contact <a href=\"mailto:contact.us@tcs.com\">accessibility</a>. We aim to respond within five working days.",
             ]),
         ],
     )
