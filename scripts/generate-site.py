@@ -8,7 +8,8 @@ templates. Produces fresh HTML for:
   1. Generated stub pages, including service and case-study detail pages.
   2. Existing pages, re-emitting them with the updated chrome while preserving
      their custom <main>...</main> body.
-  3. A sitemap.xml file based on the current public HTML output and CNAME.
+  3. Permanent-redirect stubs for pages that have moved (REDIRECT_PAGES).
+  4. A sitemap.xml file based on the current public HTML output and CNAME.
 
 The chrome is the single source of truth for nav links, footer links, and
 social URLs. Run this once after editing the chrome to propagate everywhere.
@@ -315,7 +316,7 @@ LEADERSHIP_LEADERS = [
     ("Anand Krishnan",     "AK", "media--neon",   "Chief Executive Officer &amp; Managing Director"),
     ("Priya Iyer",         "PI", "media--ocean",  "Chief Operating Officer"),
     ("Marcus Hale",        "MH", "media--sunset", "President, Banking &amp; Financial Services"),
-    ("Yuki Tanaka",        "YT", "media--forest", "Chief Technology Officer"),
+    ("Tanka Yokomoto",     "TY", "media--forest", "Chief Technology Officer"),
     ("Sofia Reyes",        "SR", "media--ember",  "President, Europe"),
     ("Rohan Mehta",        "RM", "media--steel",  "Chief Financial Officer"),
     ("Aisha Patel",        "AP", "media--neon",   "Chief Human Resources Officer"),
@@ -327,10 +328,28 @@ LEADERSHIP_LEADERS = [
 ]
 
 
+def leader_photo_html(name: str, initials: str) -> str:
+    """Inner HTML of a leader card's photo tile.
+
+    A portrait is picked up by convention: site/assets/images/<first>_<last>.jpg
+    (lower-case name, spaces to underscores). Leaders without a file keep the
+    gradient tile with initials, so adding a portrait is just dropping the file in
+    and rebuilding. Same markup as the portraits on about.html.
+    """
+    slug = re.sub(r"[^a-z0-9]+", "_", unescape(name).lower()).strip("_")
+    if not (SITE_DIR / "assets" / "images" / f"{slug}.jpg").exists():
+        return f'<span class="leader-card__initials">{initials}</span>'
+    return (
+        f'<img loading="lazy" src="/assets/images/{slug}.jpg" alt="Portrait of {name}" />'
+        f'<span class="leader-card__initials" aria-hidden="true" '
+        f'style="opacity:0; pointer-events:none;">{initials}</span>'
+    )
+
+
 def leadership_main() -> str:
     cards = "\n".join(
         f"""          <div class="leader-card reveal">
-            <div class="leader-card__photo {variant}"><span class="leader-card__initials">{initials}</span></div>
+            <div class="leader-card__photo {variant}">{leader_photo_html(name, initials)}</div>
             <div class="leader-card__name">{name}</div>
             <div class="leader-card__role">{role}</div>
           </div>"""
@@ -734,7 +753,7 @@ def partners_main() -> str:
           <blockquote>
             Partnerships aren't a logo wall. They're a way of jointly being accountable for an outcome - which is harder, slower, and almost always worth it.
           </blockquote>
-          <cite><strong>Yuki Tanaka</strong> - Chief Technology Officer</cite>
+          <cite><strong>Tanka Yokomoto</strong> - Chief Technology Officer</cite>
         </div>
       </div>
     </section>
@@ -2613,8 +2632,6 @@ EXISTING_PAGES = {
                         "From cloud and AI to cybersecurity, engineering, and managed operations - explore the full set of services Tata delivers to the world's largest enterprises."),
     "industries.html":("Industries - Tata Consulting Services, PLC",
                         "Tata brings deep industry knowledge to banking, insurance, manufacturing, retail, healthcare, public services, communications, and energy."),
-    "contact.html":   ("Contact - Tata Consulting Services, PLC",
-                        "Start a conversation with Tata Consulting Services, PLC. Find an office near you, or send us a note and we will respond within two business days."),
     "coe/london.html":    ("London - Engineering Centre of Excellence - Tata Consulting Services, PLC",
                         "The Tata Consulting Services, PLC London office is an engineering centre of excellence specialising in cloud, cloud-native, IoT, DevOps, AI, and automation - including next-generation Internal Developer Platforms, container orchestration (Kubernetes, OpenShift), and Developer Experience (DevEx)."),
     "coe/idp.html":       ("Internal Developer Platform - Tata Consulting Services, PLC",
@@ -2775,6 +2792,8 @@ def emit_sitemap() -> None:
     base_url = site_base_url()
     urls = []
     for path in sorted(SITE_DIR.glob("*.html")):
+        if path.name in REDIRECT_PAGES:
+            continue
         lastmod = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).date().isoformat()
         urls.append(
             f"""  <url>
@@ -2790,6 +2809,51 @@ def emit_sitemap() -> None:
         '</urlset>\n'
     )
     (SITE_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+
+
+# -- Permanent redirects ------------------------------------------------------
+#
+# The site is served from static hosting (GitHub Pages), which cannot send an
+# HTTP 301. A redirect is therefore a tiny generated page that combines every
+# static signal available: <link rel="canonical"> to the target (search engines
+# treat this as a consolidation hint and transfer ranking signals), an instant
+# <meta http-equiv="refresh"> and a JS location.replace for browsers, a noindex
+# directive so the stub itself is never listed, and a visible fallback link.
+# Redirect stubs are deliberately excluded from the sitemap and search index.
+# If the host ever gains real redirect rules, replace this registry with them.
+REDIRECT_PAGES = {
+    "contact.html": "https://www.tcs.com/contact-us/who-we-are-overlay/worldwide/uk",
+}
+
+REDIRECT_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Redirecting - Tata Consulting Services, PLC</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="{target}" />
+  <meta http-equiv="refresh" content="0; url={target}" />
+  <script>window.location.replace({target_js});</script>
+</head>
+<body>
+  <p>This page has moved permanently to <a href="{target}">{target_text}</a>.</p>
+</body>
+</html>
+"""
+
+
+def emit_redirects() -> list[str]:
+    written = []
+    for filename, target in REDIRECT_PAGES.items():
+        html = REDIRECT_TEMPLATE.format(
+            target=escape(target, quote=True),
+            target_text=escape(target),
+            target_js=json.dumps(target),
+        )
+        (SITE_DIR / filename).write_text(html, encoding="utf-8")
+        written.append(filename)
+    return written
 
 
 def main() -> int:
@@ -2836,6 +2900,8 @@ def main() -> int:
 
     emit_search_index(search_records)
     written.append("search-index.json")
+
+    written.extend(emit_redirects())
 
     emit_sitemap()
     written.append("sitemap.xml")
