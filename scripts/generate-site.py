@@ -328,10 +328,28 @@ LEADERSHIP_LEADERS = [
 ]
 
 
+def leader_photo_html(name: str, initials: str) -> str:
+    """Inner HTML of a leader card's photo tile.
+
+    A portrait is picked up by convention: site/assets/images/<first>_<last>.jpg
+    (lower-case name, spaces to underscores). Leaders without a file keep the
+    gradient tile with initials, so adding a portrait is just dropping the file in
+    and rebuilding. Same markup as the portraits on about.html.
+    """
+    slug = re.sub(r"[^a-z0-9]+", "_", unescape(name).lower()).strip("_")
+    if not (SITE_DIR / "assets" / "images" / f"{slug}.jpg").exists():
+        return f'<span class="leader-card__initials">{initials}</span>'
+    return (
+        f'<img loading="lazy" src="/assets/images/{slug}.jpg" alt="Portrait of {name}" />'
+        f'<span class="leader-card__initials" aria-hidden="true" '
+        f'style="opacity:0; pointer-events:none;">{initials}</span>'
+    )
+
+
 def leadership_main() -> str:
     cards = "\n".join(
         f"""          <div class="leader-card reveal">
-            <div class="leader-card__photo {variant}"><span class="leader-card__initials">{initials}</span></div>
+            <div class="leader-card__photo {variant}">{leader_photo_html(name, initials)}</div>
             <div class="leader-card__name">{name}</div>
             <div class="leader-card__role">{role}</div>
           </div>"""
